@@ -1,0 +1,48 @@
+# Board rectification + cell-layout configuration.
+#
+# PLACEHOLDER: the ArUco marker IDs and the cell layout below must be
+# recalibrated against your physical board and camera rig.
+
+aruco:
+  dictionary: DICT_4X4_50
+  # Marker ID placed at each physical corner of the board.
+  corner_marker_ids:
+    top_left: 0
+    top_right: 1
+    bottom_right: 2
+    bottom_left: 3
+
+rectification:
+  # [width, height] in pixels of the warped, board-cut, top-down output image.
+  output_size: [1000, 400]
+
+# Cell layout in the rectified image, as normalized [x, y] centers in [0, 1].
+# PLACEHOLDER: standard Ô Ăn Quan layout — 2 rows of 5 "dân" cells flanked by
+# 2 "quan" cells at each end. Pieces of either type can end up in any cell
+# during play, so this only defines cell *positions*, not which piece type
+# belongs there.
+cells:
+  - id: quan_trai
+    center: [0.05, 0.5]
+  - id: dan_tren_1
+    center: [0.20, 0.25]
+  - id: dan_tren_2
+    center: [0.34, 0.25]
+  - id: dan_tren_3
+    center: [0.50, 0.25]
+  - id: dan_tren_4
+    center: [0.66, 0.25]
+  - id: dan_tren_5
+    center: [0.80, 0.25]
+  - id: dan_duoi_1
+    center: [0.20, 0.75]
+  - id: dan_duoi_2
+    center: [0.34, 0.75]
+  - id: dan_duoi_3
+    center: [0.50, 0.75]
+  - id: dan_duoi_4
+    center: [0.66, 0.75]
+  - id: dan_duoi_5
+    center: [0.80, 0.75]
+  - id: quan_phai
+    center: [0.95, 0.5]

@@ -1,0 +1,11 @@
+# Fine-tuning configuration for the piece detector.
+
+model: yolo26n.pt
+data: configs/dataset.yaml
+epochs: 150
+imgsz: 640
+batch: 16
+patience: 30
+project: runs/detect
+name: oaq_yolo26n
+seed: 0
