@@ -1,16 +1,31 @@
 # Inference-time configuration.
 
 model:
-  # Fine-tuned checkpoint, used if present.
+  # Primary fine-tuned OAQ checkpoint.
   weights: models/best.pt
-  # Falls back to the stock Ultralytics checkpoint (auto-downloaded) if
-  # `weights` doesn't exist yet, so the pipeline is runnable before any
-  # fine-tuning has happened.
-  fallback_weights: yolo26n.pt
+  # Optional last-known-good CUSTOM OAQ checkpoint. This is never a stock COCO
+  # model. Before the first successful training run, neither file will exist and
+  # inference correctly reports that no custom OAQ model is available.
+  fallback_weights: models/last_known_good.pt
   conf_threshold: 0.4
-  iou_threshold: 0.5
+  # Keep more overlapping candidates so the uncertainty gate can identify
+  # possible stacks/duplicate boxes instead of silently losing them in NMS.
+  iou_threshold: 0.7
+  # Optional inference input size. null uses the model/runtime default. Set and
+  # benchmark this on the target device after the trained model exists.
+  imgsz: null
   # null = let Ultralytics auto-select (GPU if available, else CPU).
   device: null
+
+# Observation-level fallback. These checks do not guess hidden cube counts.
+# They flag provisional states so the later manipulation/recovery pipeline can
+# wait, rescan, or ask for a cube to be repositioned.
+edge_cases:
+  edge_margin_px: 15
+  cell_tie_margin_px: 12
+  overlap_iou_threshold: 0.35
+  low_confidence_threshold: 0.55
+  rescan_frames: 3
 
 class_names:
   0: ordinary_piece

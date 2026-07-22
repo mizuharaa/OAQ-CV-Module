@@ -16,9 +16,17 @@ rectification:
   # [width, height] in pixels of the warped, board-cut, top-down output image.
   output_size: [1000, 400]
 
+# Center-based assignment remains the pre-CAD default. A detected piece is
+# assigned to the nearest configured center. `max_distance_px: null` disables
+# distance rejection until the physical CAD dimensions are available. Later it
+# can be set to a tested pixel distance without changing any cell IDs/centers.
+assignment:
+  max_distance_px: null
+  reject_outside_image: true
+
 # Cell layout in the rectified image, as normalized [x, y] centers in [0, 1].
-# PLACEHOLDER: standard Ô Ăn Quan layout — 2 rows of 5 "dân" cells flanked by
-# 2 "quan" cells at each end. Pieces of either type can end up in any cell
+# PLACEHOLDER: standard O An Quan layout: 2 rows of 5 ordinary cells flanked by
+# 2 end cells total, one at each end. Pieces of either type can end up in any cell
 # during play, so this only defines cell *positions*, not which piece type
 # belongs there.
 cells:

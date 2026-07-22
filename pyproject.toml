@@ -1,7 +1,7 @@
 [project]
 name = "oaq-state-detection"
 version = "0.1.0"
-description = "Board state detection (piece counting) for the Ô Ăn Quan module of the Child Engagement Robot"
+description = "Board state detection (piece counting) for the O An Quan module of the Child Engagement Robot"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -15,6 +15,10 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "ruff>=0.6.0",
+]
+api = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
 ]
 
 [build-system]
